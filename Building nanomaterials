@@ -1,0 +1,29 @@
+python - <<'PY'
+from ase.build import nanotube
+from ase.io import write
+
+# Build one primitive unit cell of an armchair (6,6) nanotube
+tube = nanotube(6, 6, length=1, bond=1.42)
+
+# Add vacuum in the x and y directions
+tube.center(vacuum=12.0, axis=(0, 1))
+
+# Periodic only along the nanotube axis
+tube.pbc = (False, False, True)
+
+# Display structural information
+print("Number of atoms:", len(tube))
+print("Chemical formula:", tube.get_chemical_formula())
+print("Unit cell (Angstrom):")
+print(tube.cell)
+print("Periodic boundary conditions:", tube.pbc)
+print("Atomic coordinate range (Angstrom):")
+print("Minimum:", tube.positions.min(axis=0))
+print("Maximum:", tube.positions.max(axis=0))
+
+# Save the structure
+write("cnt_6_6_primitive.extxyz", tube)
+write("cnt_6_6_primitive.cif", tube)
+
+print("Structure files saved successfully.")
+PY
